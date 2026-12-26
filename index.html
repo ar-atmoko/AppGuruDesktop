@@ -75,6 +75,9 @@
       box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
       flex-shrink: 0;
     }
+    .brand-title-row { display:flex; align-items:center; gap:9px; }
+    .firebase-status-circle { width:12px; height:12px; border-radius:50%; background:#ef4444; border:2px solid #fecaca; box-shadow:0 0 0 2px rgba(239,68,68,.18); flex-shrink:0; }
+    .firebase-status-circle.active { background:#22c55e; border-color:#bbf7d0; box-shadow:0 0 0 2px rgba(34,197,94,.2); }
     .brand-text h1 { font-size: 15px; font-weight: 700; letter-spacing: 0.4px; color: #f8fafc; line-height: 1.2; }
     .brand-text span { font-size: 11px; color: var(--sidebar-muted); }
 
@@ -141,6 +144,8 @@
       justify-content: space-between;
       align-items: center;
     }
+    #btnFirebaseSamar { background:transparent; border:1px solid rgba(148,163,184,.12); border-radius:6px; color:#64748b; font-size:10px; padding:4px 6px; cursor:pointer; opacity:.48; }
+    #btnFirebaseSamar:hover, #btnFirebaseSamar:focus-visible { opacity:1; color:#e2e8f0; outline:1px solid #94a3b8; }
     .sidebar-footer strong { color: #cbd5e1; letter-spacing: 1px; font-weight: 700; font-size: 11px; }
 
     .main { flex: 1; margin-left: 256px; display: flex; flex-direction: column; min-width: 0; }
@@ -568,16 +573,16 @@
     <div class="brand">
       <div class="brand-icon">AG</div>
       <div class="brand-text">
-        <h1>PANEL GURU</h1>
+        <div class="brand-title-row"><h1>PANEL GURU</h1><span id="firebaseStatusCircle" class="firebase-status-circle" role="status" aria-label="Firebase nonaktif" title="Firebase nonaktif"></span></div>
         <span>Versi Web / Laptop</span>
       </div>
     </div>
 
-    <div class="conn-pill" id="btnOpenConfig" title="Klik untuk atur / ganti proyek Firebase">
+    <div class="conn-pill" id="btnOpenConfig" style="display:none" title="Klik untuk atur / ganti proyek Firebase">
       <span class="conn-dot warn" id="connDot"></span>
       <div class="conn-info">
         <strong id="connTitle">Belum Terhubung</strong>
-        <small id="connSub">Klik untuk isi firebaseConfig</small>
+        <small id="connSub">Firebase belum aktif</small>
       </div>
     </div>
 
@@ -622,14 +627,10 @@
       </button>
 
       <div class="nav-label">Sistem</div>
-      <button class="nav-item" id="btnNavConfig">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09c-.658.003-1.25.396-1.51 1z"/></svg>
-        Pengaturan Firebase
-      </button>
     </nav>
 
     <div class="sidebar-footer">
-      <span>Cloud Firestore</span>
+      <button type="button" id="btnFirebaseSamar" title="Aktifkan Firebase" aria-label="Aktifkan Firebase">●</button>
       <strong>ARProject</strong>
     </div>
   </aside>
@@ -1169,7 +1170,7 @@
 </div>
 
 <!-- MODAL: KONFIGURASI FIREBASE -->
-<div class="modal-backdrop" id="configModal">
+<div class="modal-backdrop" id="configModal" style="display:none">
   <div class="modal">
     <div class="modal-header">
       <h3>Konfigurasi Proyek Firebase</h3>
@@ -1311,13 +1312,13 @@
      dan menyimpannya di localStorage.
      ===================================================================== */
   const DEFAULT_FIREBASE_CONFIG = {
-    apiKey: "ISI_API_KEY_DI_SINI",
-    authDomain: "ISI_AUTH_DOMAIN_DI_SINI",
-    projectId: "ISI_PROJECT_ID_DI_SINI",
-    storageBucket: "",
-    messagingSenderId: "",
-    appId: "ISI_APP_ID_DI_SINI"
-  };
+  apiKey: "AIzaSyAzYRWKk--D7FOdmYMU7pPJ_yfWP64h33A",
+  authDomain: "mlopoduaproject.firebaseapp.com",
+  projectId: "mlopoduaproject",
+  storageBucket: "mlopoduaproject.firebasestorage.app",
+  messagingSenderId: "152678391477",
+  appId: "1:152678391477:web:f28a68f980a2a2feae68fc"
+}
 
   const LS_CONFIG_KEY = 'panel_guru_firebase_config_v1';
   const LS_FIELD_MODE_KEY = 'panel_guru_tugas_field_mode_v1';
@@ -1536,6 +1537,13 @@
     dot.className = 'conn-dot ' + mode;
     $('connTitle').textContent = title;
     $('connSub').textContent = sub;
+    const circle = $('firebaseStatusCircle');
+    if (circle) {
+      const active = mode === 'ok';
+      circle.classList.toggle('active', active);
+      circle.title = active ? 'Firebase aktif' : 'Firebase nonaktif / belum terhubung';
+      circle.setAttribute('aria-label', circle.title);
+    }
   }
 
   function detachListeners() {
@@ -2702,8 +2710,6 @@ ${'</' + 'script>'}
       openModal('configModal');
       closeSidebarMobile();
     };
-    $('btnOpenConfig').addEventListener('click', openCfg);
-    $('btnNavConfig').addEventListener('click', openCfg);
 
     $('btnSaveConfig').addEventListener('click', async () => {
       const parsed = parseFirebaseConfigInput($('configPasteBox').value);
@@ -2738,12 +2744,52 @@ ${'</' + 'script>'}
 
     $('btnRefreshAll').addEventListener('click', () => {
       const cur = getStoredConfig();
-      if (!cur) { openCfg(); return; }
+      if (!db) { showToast('Firebase nonaktif. Klik titik samar untuk mengaktifkan.', 'warning'); return; }
       detachListeners();
       attachRealtimeListeners();
       showToast('Sinkronisasi ulang Firestore dijalankan.', 'success');
     });
 
+    let firebaseSwitchBusy = false;
+    $('btnFirebaseSamar').addEventListener('click', async () => {
+      if (firebaseSwitchBusy) return;
+      firebaseSwitchBusy = true;
+      const btn = $('btnFirebaseSamar');
+      btn.disabled = true;
+      try {
+        if (db) {
+          detachListeners();
+          db = null;
+          if (typeof firebase !== 'undefined' && firebase.apps) {
+            await Promise.all(firebase.apps.map(app => app.delete()));
+          }
+          state.murid = []; state.muridMap = {}; state.materi = [];
+          state.tugas = []; state.pengumpulan = []; state.absensi = [];
+          state.pengumuman = { aktif: false, judul: '', isi: '' };
+          renderMurid(); renderMateriList(); renderTugasList();
+          renderNilai(); renderAbsensi(); renderDashboard();
+          setConnStatus('warn', 'Firebase Nonaktif', 'Klik titik samar untuk mengaktifkan');
+          btn.style.color = '#64748b';
+          btn.title = 'Aktifkan Firebase';
+          btn.setAttribute('aria-label', 'Aktifkan Firebase');
+          showToast('Firebase dinonaktifkan.', 'info');
+        } else {
+          const cur = getStoredConfig();
+          if (!cur) { showToast('Konfigurasi Firebase tidak ditemukan.', 'error'); return; }
+          setConnStatus('warn', 'Menghubungkan...', 'Memulai Firebase');
+          const ok = await initFirebase(cur.cfg, cur.source);
+          if (ok) {
+            btn.style.color = '#34d399';
+            btn.title = 'Nonaktifkan Firebase';
+            btn.setAttribute('aria-label', 'Nonaktifkan Firebase');
+            showToast('Firebase diaktifkan. Memuat data Firestore...', 'success');
+          }
+        }
+      } catch (e) {
+        console.error(e);
+        showToast('Gagal mengubah status Firebase: ' + (e.message || e), 'error');
+      } finally { firebaseSwitchBusy = false; btn.disabled = false; }
+    });
     // Field mode persistence
     const savedMode = localStorage.getItem(LS_FIELD_MODE_KEY);
     if (savedMode && ['isi', 'soal', 'both'].includes(savedMode)) $('tugasFieldMode').value = savedMode;
@@ -2919,13 +2965,8 @@ ${'</' + 'script>'}
     updateMateriPreview();
     updatePengPreview();
 
-    const stored = getStoredConfig();
-    if (stored) {
-      initFirebase(stored.cfg, stored.source);
-    } else {
-      $('setupBanner').style.display = 'block';
-      setConnStatus('warn', 'Belum Terhubung', 'Klik untuk isi firebaseConfig');
-    }
+    setConnStatus('warn', 'Firebase Nonaktif', 'Aktifkan lewat tombol samar di bawah');
+    $('setupBanner').style.display = 'none';
   }
 
   // Delegasi event aman untuk seluruh tombol & kartu dinamis (anti-error karakter khusus di ID/NIS)
